@@ -1,0 +1,51 @@
+# FOTA クライアント（local.fota.client）専用の SELinux ドメイン（変更案 / REQ-FOTA-P05）
+#
+# 置き場所: 端末のビルドで SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS に、このディレクトリを足す。
+# 状態: 案。AOSP main の sepolicy と実機（Android 16、plat_sepolicy_vers 202504）の CIL を読んで書いた。
+#       ビルド（neverallow の検査を含む）と実機での確認はまだしていない。
+#
+# なぜ system_app から分けるか:
+#   system_app は Settings なども使う広いドメインで、ほぼすべてのサービスを find できる
+#   （AOSP private/system_app.te に「TODO: scope this down? Too broad?」とある）。
+#   更新アプリに要る権限だけを持つドメインに分け、/data/ota_package への書き込みもこのドメインだけに許す。
+
+type fota_app, domain, coredomain;
+app_domain(fota_app)
+net_domain(fota_app)
+
+# ---- アプリ自身のデータ（端末鍵の別名・設定・履歴）----
+# seapp_contexts で /data/user/<n>/local.fota.client をこの型にする。
+# app_data_file_type は installd が作成・再ラベルするために必要（system_app_data_file と同じ属性）。
+type fota_app_data_file, file_type, data_file_type, core_data_file_type, app_data_file_type;
+allow fota_app fota_app_data_file:dir create_dir_perms;
+allow fota_app fota_app_data_file:{ file lnk_file } create_file_perms;
+
+# ---- OTA の置き場所 /data/ota_package（ota_package_file）----
+# AOSP では system_server だけが書き、update_engine が読む（private/system_server.te、private/update_engine.te）。
+# 更新アプリが照合済みの OTA をここに置き、file:// で update_engine に渡す。
+# DAC は init.rc の「mkdir /data/ota_package 0770 system cache」で、uid system のこのアプリは書ける。
+allow fota_app ota_package_file:dir rw_dir_perms;
+allow fota_app ota_package_file:file create_file_perms;
+
+# ---- update_engine ----
+# android.os.UpdateEngine は「android.os.UpdateEngineService」（update_engine_service）を使う。
+# 呼び出しと、進み具合・完了の通知（コールバック）の両方向の binder を許す（gmscore_app と同じ形）。
+binder_use(fota_app)
+allow fota_app update_engine_service:service_manager find;
+binder_call(fota_app, update_engine)
+binder_call(update_engine, fota_app)
+
+# ---- フレームワークのサービス ----
+# JobScheduler・通知・PowerManager（再起動）・ConnectivityManager は app_api_service に入っている。
+# system_app のような service_manager_type 全体の find は許さない。
+allow fota_app app_api_service:service_manager find;
+
+# 読むプロパティ（ro.build.*、ro.product.device、ro.boot.flash.locked、ro.boot.verifiedbootstate、
+# ro.build.version.security_patch、ro.debuggable、ro.build.ab_update）は、実機の getprop -Z で
+# build_prop・bootloader_prop・userdebug_or_eng_prop・exported_default_prop と確認した。
+# どれも AOSP private/domain.te の get_prop(domain, ...) で全ドメインに読めるので、ここでは何も足さない。
+
+# ---- 使わないもの（明示的に許さない）----
+# ・アプリ専用の領域のファイルを update_engine に読ませる規則（fd 渡しの経路）は足さない。
+#   /data/ota_package を使えば要らず、update_engine の権限を広げずに済む。
+# ・ループバックの配信口（LocalRelay）は、この変更が入った端末では使われない（アプリが自動で file:// を選ぶ）。

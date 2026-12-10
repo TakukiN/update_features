@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 組織の端末管理（MDM）から渡せる設定。両方そろったときだけ使い、片方だけ・不正な値では接続しない（ServerConfig.java） -->
+<restrictions xmlns:android="http://schemas.android.com/apk/res/android">
+    <restriction
+        android:key="server_url"
+        android:restrictionType="string"
+        android:title="@string/r_server_url"
+        android:description="@string/r_server_url_desc" />
+    <restriction
+        android:key="server_ca_pem"
+        android:restrictionType="string"
+        android:title="@string/r_server_ca"
+        android:description="@string/r_server_ca_desc" />
+</restrictions>

@@ -1,0 +1,36 @@
+{
+  "name": "FOTA クライアント",
+  "version": "2.1.0",
+  "manufacturer": "TODO: 製造者名（事業側で決める）",
+  "contact": "TODO: 製造者の連絡先",
+  "securityContact": "TODO: 脆弱性の連絡窓口（mailto:security@... など）",
+  "supportEnd": "TODO: サポート終了日（YYYY-MM。5 年以上）",
+  "intendedUse": "この端末のシステム（Android）を、製造者のサーバから届く更新で最新に保つ。更新は自動で取得・検証・適用され、再起動で切り替わる。",
+  "risks": [
+    "自動更新を止めると、脆弱性の修正が届かず、端末が攻撃を受けやすいまま残る。",
+    "長い期間サーバに接続できない場合、修正が止められている（凍結攻撃）可能性がある。7 日を超えると警告する。",
+    "再起動を先延ばしにすると、更新は適用済みでも修正が有効にならない。"
+  ],
+  "safeUse": [
+    "自動更新は有効のままにする（既定で有効）。",
+    "「再起動が必要」の通知が出たら、なるべく早く再起動する。",
+    "延期は一時的にだけ使う（セキュリティ更新は 1 回、機能更新は 3 回まで、各 24 時間）。",
+    "端末を手放すときは「全データ消去」で端末鍵と履歴を消す。"
+  ],
+  "dataCollected": "端末 ID（端末の中で作った鍵から導いた値）、機種名、ビルドの fingerprint、更新の状態と結果、自己試験の結果。サーバでは IP アドレスも扱う。端末 ID と IP アドレスは、使う人と結び付けられる場合は個人データにあたる（GDPR Art 4(1)、前文 30）。氏名・電話番号・位置情報は集めない。",
+  "updatePolicy": "セキュリティ更新は機能更新と分けて配り、サポート終了日まで無償で提供する。",
+  "postalAddress": "TODO: 製造者の所在地（Annex II(1)）",
+  "website": "TODO: 製造者のウェブサイト",
+  "declarationUrl": "TODO: EU 適合宣言の URL（Annex II(6)）",
+  "i18n": {
+    "en": {
+      "manufacturer": "TODO (to be decided by the manufacturer)",
+      "contact": "TODO (to be decided by the manufacturer)",
+      "securityContact": "TODO (to be decided by the manufacturer)",
+      "supportEnd": "TODO (to be decided by the manufacturer)",
+      "postalAddress": "TODO (to be decided by the manufacturer)",
+      "website": "TODO (to be decided by the manufacturer)",
+      "declarationUrl": "TODO (to be decided by the manufacturer)"
+    }
+  }
+}

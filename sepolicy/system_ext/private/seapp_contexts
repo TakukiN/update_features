@@ -1,0 +1,4 @@
+# FOTA クライアントを専用ドメインで動かす（変更案 / REQ-FOTA-P05）
+# name を指定した行は、指定しない「user=system seinfo=platform domain=system_app」の行より優先される。
+# seinfo=platform なので、製造者の platform 鍵で署名した APK だけが当たる（別の鍵で同じパッケージ名を名乗っても当たらない）。
+user=system seinfo=platform name=local.fota.client domain=fota_app type=fota_app_data_file

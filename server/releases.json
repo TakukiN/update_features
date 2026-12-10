@@ -1,0 +1,47 @@
+{
+  "releases": [
+    {
+      "id": "dummy-sec-001",
+      "title": "通しテスト用（偽の OTA）",
+      "type": "security",
+      "severity": "high",
+      "cves": [
+        "CVE-0000-00000（試験用の架空の値）"
+      ],
+      "notes": "本物の payload ではない。update_engine がヘッダ検査で止まることを確かめる用。",
+      "file": "dummy-ota.zip",
+      "enabled": true,
+      "i18n": {
+        "en": {
+          "title": "End-to-end test (fake OTA)",
+          "notes": "Not a real payload. Used to confirm that update_engine stops at the header check."
+        },
+        "ja": {
+          "title": "通しテスト用（偽の OTA）",
+          "notes": "本物の payload ではない。update_engine がヘッダ検査で止まることを確かめる用。"
+        }
+      }
+    },
+    {
+      "id": "reinstall-001",
+      "type": "feature",
+      "severity": null,
+      "cves": [],
+      "title": "同じ版の入れ直し（本物の A/B OTA）",
+      "notes": "今と同じ版を、もう一方のスロットへ書き込んで切り替えます。正常系（ダウンロード・書き込み・再起動・切り替え）の確認用です。",
+      "i18n": {
+        "en": {
+          "title": "Reinstall the same version (real A/B OTA)",
+          "notes": "Writes the current version to the other slot and switches to it. Used to confirm the normal update path (download, install, restart, switch)."
+        },
+        "ja": {
+          "title": "同じ版の入れ直し（本物の A/B OTA）",
+          "notes": "今と同じ版を、もう一方のスロットへ書き込んで切り替えます。正常系（ダウンロード・書き込み・再起動・切り替え）の確認用です。"
+        }
+      },
+      "file": "reinstall-akita-ab.zip",
+      "enabled": false,
+      "reinstall": true
+    }
+  ]
+}

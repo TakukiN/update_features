@@ -1,0 +1,28 @@
+# 秘密を含む・実行時に生成されるもの（Git に入れない）
+server/data/
+server/server.pid
+server/releases/*.zip
+app/out/
+# 署名鍵は Git 管理の外（REQ-FOTA-C44）
+*.pk8
+*.key
+
+# 実 OTA の作業領域（端末のパーティションのイメージ。数 GB・端末固有）
+server/ota-work/
+
+# 公開しないもの（2026-12-10 公開前点検で追加）
+server-win/test-admin-password.txt
+server/data/test-admin-password.txt
+server-win/data/
+server-win/bin/
+server-win/obj/
+server-win/server.pid
+server-win/releases/*.zip
+server/*.log
+*.pfx
+*.old
+
+# 文書は手元だけに置く
+/docs/
+/SECURITY.md
+/README.md

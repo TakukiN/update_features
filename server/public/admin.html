@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FOTA 管理コンソール</title><link rel="icon" href="/static/logo.svg"><link rel="stylesheet" href="/static/style.css"></head>
+<body class="app">
+<aside class="side">
+  <div class="brand"><img src="/static/logo.svg" alt="" width="28" height="28"><span>FOTA 管理</span></div>
+  <nav aria-label="メニュー">
+    <a href="#dashboard" data-page="dashboard">ダッシュボード</a>
+    <a href="#devices" data-page="devices">端末 <span id="pendingBadge" class="nbadge" hidden></span></a>
+    <a href="#releases" data-page="releases">リリース</a>
+    <a href="#selftest" data-page="selftest">自己試験</a>
+    <a href="#logs" data-page="logs">セキュリティログ</a>
+  </nav>
+  <div class="side-foot"><span id="ver"></span><a href="/security-info">セキュリティ情報</a></div>
+</aside>
+<div class="main">
+  <header class="top">
+    <h1 id="title">ダッシュボード</h1>
+    <span class="sp"></span>
+    <span id="updated" class="mut" aria-live="polite"></span>
+    <button id="logout" class="ghost">ログアウト</button>
+  </header>
+  <div id="offline" class="banner bad" role="alert" hidden>サーバに接続できません。自動で再試行しています…</div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- ダッシュボード（UT-S01） -->
+  <section id="p-dashboard" class="page">
+    <div class="kpis" id="kpis"></div>
+    <div class="grid2">
+      <div class="card"><h2>配信中のリリース</h2><div id="dashReleases"></div></div>
+      <div class="card"><h2>最近の警告</h2><ul id="alerts" class="alerts"></ul><a href="#logs" class="more">セキュリティログを見る →</a></div>
+    </div>
+  </section>
+
+  <!-- 端末（UT-S03〜S05） -->
+  <section id="p-devices" class="page" hidden>
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="端末 ID・機種・ビルドで検索" aria-label="検索" maxlength="64">
+      <select id="fStatus" aria-label="状態で絞り込み">
+        <option value="">すべての状態</option><option value="pending">承認待ち</option><option value="approved">承認済み</option>
+        <option value="revoked">取り消し</option><option value="failing">更新に失敗</option>
+      </select>
+      <select id="fGroup" aria-label="グループで絞り込み"><option value="">すべてのグループ</option><option value="-">グループなし</option></select>
+      <span class="sp"></span><span id="devCount" class="mut"></span>
+    </div>
+    <div id="bulk" class="bulkbar" hidden>
+      <b id="selCount"></b>
+      <button id="bApprove">承認</button>
+      <button id="bGroup" class="ghost">グループを設定</button>
+      <button id="bRevoke" class="danger">取り消し</button>
+      <button id="bClear" class="link">選択を解除</button>
+    </div>
+    <p class="hint">新しい端末は「承認待ち」になります。端末の画面に出る端末 ID と照合してから承認してください。</p>
+    <div class="card flush"><div class="tw"><table id="devices">
+      <thead><tr><th class="ck"><input type="checkbox" id="all" aria-label="このページをすべて選択"></th><th>端末 ID</th><th>状態</th><th>グループ</th><th>機種</th><th>最後の確認</th><th>更新の状態</th><th>自己試験</th><th></th></tr></thead>
+      <tbody></tbody></table></div>
+      <div class="pager"><button id="prev" class="ghost">← 前へ</button><span id="pageInfo" class="mut"></span><button id="next" class="ghost">次へ →</button></div>
+    </div>
+  </section>
+
+  <!-- リリース（UT-S02, S06, S07, S10） -->
+  <section id="p-releases" class="page" hidden>
+    <p class="hint">配信は「割合」と「対象グループ」で少しずつ広げます。失敗の割合がしきい値を超えると自動で止まります。</p>
+    <div class="card" id="impCard">
+      <div class="rel-h"><div><h2>OTA を取り込む</h2>
+        <p class="hint">製造者から受け取った OTA（zip）を取り込みます。製造者が公表した SHA-256 と一致し、検査に通ったものだけが「停止中」で登録されます。</p></div>
+        <button id="impOpen">ファイルを選んで取り込む</button></div>
+      <div id="impProg" hidden>
+        <div class="bar"><span class="act" id="impBar"></span></div>
+        <div class="imp-row"><span id="impMsg" aria-live="polite"></span><button class="ghost sm" id="impCancel">中止</button></div>
+      </div>
+    </div>
+    <div id="relList"></div>
+  </section>
+
+  <!-- 自己試験（UT-S12） -->
+  <section id="p-selftest" class="page" hidden>
+    <div class="toolbar"><button id="runst">自己試験を実行</button><button id="savest" class="ghost" disabled>JSON で保存</button><span id="stSummary" class="mut"></span></div>
+    <div class="card flush"><div class="tw"><table id="selftest"><thead><tr><th>結果</th><th>要件</th><th>項目</th><th>詳細</th></tr></thead><tbody>
+      <tr><td colspan="4" class="empty">「自己試験を実行」を押すと、サーバの設定を確かめます。</td></tr></tbody></table></div></div>
+  </section>
+
+  <!-- セキュリティログ（UT-S11） -->
+  <section id="p-logs" class="page" hidden>
+    <div class="toolbar">
+      <select id="fType" aria-label="事象で絞り込み"><option value="">すべての事象</option><option value="!">警告だけ</option></select>
+      <label class="sw"><input type="checkbox" id="logging"> 記録する</label>
+      <span class="mut">止めても、止めた操作は記録されます</span>
+      <span class="sp"></span><button id="clearlogs" class="danger">ログを消す</button>
+    </div>
+    <div class="card flush"><div class="tw"><table id="logs"><thead><tr><th>日時</th><th>事象</th><th>詳細</th></tr></thead><tbody></tbody></table></div></div>
+  </section>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <form method="dialog">
+    <h2 id="dlgTitle"></h2>
+    <p id="dlgMsg"></p>
+    <div id="dlgBody"></div>
+    <div class="dlg-actions"><button value="cancel" class="ghost">キャンセル</button><button value="ok" id="dlgOk">OK</button></div>
+  </form>
+</dialog>
+<script src="/static/admin.js"></script></body></html>

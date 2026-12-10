@@ -1,0 +1,15 @@
+{
+  "_comment": "APK に同梱し、利用者は変えられない（REQ-FOTA-C04）。変えるには APK を作り直して署名する",
+  "serverUrl": "https://127.0.0.1:8765",
+  "checkIntervalHours": 6,
+  "freezeWarningDays": 7,
+  "maxPostponeFeature": 3,
+  "maxPostponeSecurity": 1,
+  "postponeHours": 24,
+  "maxOtaBytes": 8589934592,
+  "securityPatchWarnDays": 90,
+  "minBatteryPercent": 30,
+  "rebootHour": 2,
+  "_comment_relay": "試作専用: 端末の sepolicy（sepolicy/system_ext/private）が入っていない端末で、ループバック経由で update_engine に渡す。量産は false（REQ-FOTA-P05）",
+  "allowLoopbackRelay": true
+}

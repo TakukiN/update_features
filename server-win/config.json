@@ -1,0 +1,28 @@
+{
+    "bind":  "127.0.0.1",
+    "port":  8765,
+    "tls":  {
+                "minVersion":  "TLSv1.2",
+                "ciphers":  [
+                                "TLS_AES_128_GCM_SHA256",
+                                "TLS_AES_256_GCM_SHA384",
+                                "TLS_CHACHA20_POLY1305_SHA256",
+                                "ECDHE-ECDSA-AES128-GCM-SHA256",
+                                "ECDHE-ECDSA-AES256-GCM-SHA384",
+                                "ECDHE-ECDSA-CHACHA20-POLY1305"
+                            ]
+            },
+    "limits":  {
+                   "ratePerSec":  5,
+                   "burst":  30,
+                   "maxConnections":  200,
+                   "maxConnectionsPerIp":  20,
+                   "maxRequestsPerSocket":  100,
+                   "maxHeaderBytes":  8192,
+                   "idleTimeoutMs":  60000
+               },
+    "certificate":  {
+                        "store":  "LocalMachine",
+                        "thumbprint":  "38C2C1D82FD2FE564231D1E8772E1CDCFC57A9CB"
+                    }
+}

@@ -1,0 +1,40 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-10T00:00:00Z",
+    "component": {
+      "type": "application",
+      "bom-ref": "fota-server-windows",
+      "name": "fota-server-windows",
+      "version": "3.0.0",
+      "supplier": { "name": "TODO: 製造者名（事業側で決める）" },
+      "description": "利用者がソースから build.ps1 でビルドする。ソースの SHA-256 は SOURCE-SHA256.txt と、サーバの自己試験・管理画面に表示される"
+    }
+  },
+  "components": [
+    {
+      "type": "operating-system",
+      "bom-ref": "windows",
+      "name": "Microsoft Windows",
+      "version": "Windows 10 1903 以降 / Windows 11 / Windows Server 2022 以降",
+      "supplier": { "name": "Microsoft" },
+      "description": "TLS（Schannel）、暗号（CNG）、証明書（CryptoAPI）を提供する。修正は Windows Update で届く",
+      "scope": "required"
+    },
+    {
+      "type": "framework",
+      "bom-ref": "dotnet-framework",
+      "name": ".NET Framework",
+      "version": "4.8 以降",
+      "supplier": { "name": "Microsoft" },
+      "description": "Windows の一部。使う部品: System, System.Core, System.Web.Extensions（JSON）, System.ServiceProcess, System.Management。修正は Windows Update で届く",
+      "scope": "required"
+    }
+  ],
+  "dependencies": [
+    { "ref": "fota-server-windows", "dependsOn": ["dotnet-framework", "windows"] },
+    { "ref": "dotnet-framework", "dependsOn": ["windows"] }
+  ]
+}

@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English (default). Japanese is in values-ja. Keep both files in the same order. -->
+<resources>
+    <string name="app_name">System update</string>
+
+    <!-- Top bar / menu -->
+    <string name="menu_more">More options</string>
+    <string name="nav_back">Back</string>
+    <string name="menu_history">Update history</string>
+    <string name="menu_settings">Update settings</string>
+    <string name="menu_info">Device &amp; security info</string>
+    <string name="menu_diagnostics">Diagnostics</string>
+
+    <!-- Main status -->
+    <string name="st_checking">Checking for updates…</string>
+    <string name="st_uptodate">Your device is up to date</string>
+    <string name="st_last_checked">Last checked: %1$s</string>
+    <string name="st_never_checked">Not checked yet</string>
+    <string name="st_available">Update available</string>
+    <string name="st_available_security">Security update available</string>
+    <string name="st_available_sub_auto">Installs automatically on Wi‑Fi, or start it now.</string>
+    <string name="st_available_sub_manual">Automatic updates are off. Install it when you\'re ready.</string>
+    <string name="st_wait_wifi">Waiting for Wi‑Fi</string>
+    <string name="st_wait_wifi_sub">The update downloads automatically when you connect to Wi‑Fi. You can also download it now over mobile data.</string>
+    <string name="st_wait_battery">Charge your device to update</string>
+    <string name="st_wait_battery_sub">Battery is at %1$d%%. The update continues automatically when you start charging.</string>
+    <string name="st_downloading">Downloading update…</string>
+    <string name="st_downloading_sub">%1$s of %2$s</string>
+    <string name="st_verifying">Checking the update…</string>
+    <string name="st_installing">Installing update…</string>
+    <string name="st_installing_sub">%1$d%% · You can keep using your device.</string>
+    <string name="st_reboot">Restart to finish</string>
+    <string name="st_reboot_sub">Takes effect after a restart (about 1 minute).</string>
+    <string name="st_reboot_scheduled_sub">The update is installed. Your device will restart at %1$s if it isn\'t being used.</string>
+    <string name="st_failed">Update couldn\'t be installed</string>
+    <string name="st_failed_sub">Your device stays on the current version and is safe. We\'ll retry automatically.</string>
+    <string name="st_failed_gave_up_sub">Your device stays on the current version and is safe. Contact your administrator if this continues.</string>
+    <string name="st_rejected">Update was blocked</string>
+    <string name="st_rejected_sub">The update didn\'t pass the safety checks, so it wasn\'t installed. Your device is safe. Your administrator has been notified.</string>
+    <string name="st_rolled_back">The update was undone</string>
+    <string name="st_rolled_back_sub">The new version didn\'t start correctly, so your device went back to the previous version. Your administrator has been notified.</string>
+    <string name="st_pending">Waiting for approval</string>
+    <string name="st_pending_sub">Tell your administrator the device ID below. You\'ll get updates after it\'s approved.</string>
+    <string name="st_revoked">This device doesn\'t receive updates</string>
+    <string name="st_revoked_sub">Your administrator removed this device from updates. Contact your administrator.</string>
+    <string name="st_offline">Can\'t reach the update server</string>
+    <string name="st_offline_sub">Check your network connection. We\'ll keep trying automatically.</string>
+    <string name="st_check_notice">Can\'t reach the update server</string>
+    <string name="st_check_notice_last">Last checked %1$s</string>
+    <string name="st_check_notice_never">Never checked yet</string>
+    <string name="hist_times"> (%1$d times)</string>
+    <string name="r_tls">server certificate couldn\'t be verified</string>
+    <string name="r_connect">couldn\'t connect to the server</string>
+    <string name="r_timeout">server didn\'t respond</string>
+    <string name="r_host">server name not found</string>
+    <string name="r_network">no network connection</string>
+    <string name="r_clock">device clock is wrong</string>
+    <string name="r_config">organization setting is invalid</string>
+    <string name="r_sha">file was corrupted in transit</string>
+    <string name="r_size">size exceeded the limit</string>
+    <string name="r_device">meant for another model</string>
+    <string name="r_downgrade">older than the current version</string>
+    <string name="r_format">update file format is invalid</string>
+    <string name="r_forbidden">server isn\'t accepting this device</string>
+    <string name="r_server">server-side problem</string>
+    <string name="st_freeze">No update check for %1$d days</string>
+    <string name="st_freeze_sub">Connect to the network. If this continues, contact your administrator — updates may be blocked on purpose.</string>
+    <string name="st_not_writable">This device can\'t install updates yet</string>
+    <string name="st_not_writable_sub">A system setting from the manufacturer is missing. Contact your administrator.</string>
+    <string name="st_no_space">Not enough storage</string>
+    <string name="st_no_space_sub">Free up %1$s of storage, then try again.</string>
+
+    <string name="st_no_network">Not connected to a network</string>
+    <string name="st_no_network_sub">Turn on Wi‑Fi or mobile data. We\'ll check for updates automatically when you\'re connected.</string>
+    <string name="st_clock">Your device\'s date and time are wrong</string>
+    <string name="st_clock_sub">Updates can\'t be checked securely while the clock is wrong. Turn on automatic date and time in Settings, then try again.</string>
+    <string name="st_paused">Update paused</string>
+    <string name="st_paused_sub">Tap Resume to continue. What was already downloaded is kept.</string>
+    <string name="st_policy">Updates are paused by your organization</string>
+    <string name="st_policy_sub">Your administrator set a period when system updates aren\'t installed (until %1$s). The update will start after that.</string>
+    <string name="st_policy_window_sub">Your administrator allows system updates only between %1$s and %2$s. The update will start then.</string>
+    <string name="btn_pause">Pause</string>
+    <string name="btn_resume">Resume</string>
+    <string name="rel_whats_new">What\'s new</string>
+    <string name="h_paused">Paused</string>
+    <string name="h_resumed">Resumed</string>
+    <string name="h_policy">Waiting for the organization\'s update window</string>
+
+    <!-- Buttons -->
+    <string name="btn_check">Check for update</string>
+    <string name="btn_install">Download and install</string>
+    <string name="btn_install_mobile">Download over mobile data</string>
+    <string name="btn_later">Later (%1$d left)</string>
+    <string name="btn_later_none">Can\'t postpone again</string>
+    <string name="btn_reboot_now">Restart now</string>
+    <string name="btn_reboot_tonight">Restart tonight at %1$s</string>
+    <string name="btn_reboot_unschedule">Cancel scheduled restart</string>
+    <string name="btn_cancel_update">Stop installing</string>
+    <string name="btn_retry">Try again</string>
+    <string name="btn_copy_id">Copy device ID</string>
+    <string name="btn_details_show">Details</string>
+    <string name="btn_details_hide">Hide details</string>
+    <string name="copied">Device ID copied</string>
+
+    <!-- Release -->
+    <string name="rel_badge_security">Security</string>
+    <string name="rel_badge_feature">Feature</string>
+    <string name="rel_size">Size: %1$s</string>
+    <string name="rel_time">About %1$d min to install</string>
+    <string name="rel_id">Release: %1$s</string>
+    <string name="rel_severity">Severity: %1$s</string>
+    <string name="rel_cves">Security fixes: %1$s</string>
+    <string name="sev_critical">Critical</string>
+    <string name="sev_high">High</string>
+    <string name="sev_medium">Medium</string>
+    <string name="sev_low">Low</string>
+    <string name="err_code">Code: %1$s</string>
+
+    <!-- Device facts -->
+    <string name="lbl_android">Android version</string>
+    <string name="lbl_patch">Security patch</string>
+    <string name="lbl_build">Build number</string>
+    <string name="lbl_device_id">Device ID</string>
+
+    <!-- Dialogs -->
+    <string name="dlg_mobile_title">Download over mobile data?</string>
+    <string name="dlg_mobile_msg">This update is %1$s. Data charges may apply depending on your plan.</string>
+    <string name="dlg_reboot_title">Restart now?</string>
+    <string name="dlg_reboot_msg">Save your work first. Your device will be unavailable for about 1 minute.</string>
+    <string name="dlg_cancel_title">Stop installing?</string>
+    <string name="dlg_cancel_msg">You can install the update later. Your device stays on the current version.</string>
+    <string name="act_download">Download</string>
+    <string name="act_restart">Restart</string>
+    <string name="act_stop">Stop</string>
+    <string name="act_cancel">Cancel</string>
+    <string name="act_turn_off">Turn off</string>
+    <string name="act_reset">Reset</string>
+    <string name="act_erase">Erase</string>
+    <string name="act_clear">Clear</string>
+    <string name="act_keep">Keep</string>
+
+    <!-- Toasts -->
+    <string name="t_checking">Checking for updates…</string>
+    <string name="t_postponed">Postponed for %1$d hours</string>
+    <string name="t_cannot_postpone">You can\'t postpone this update any longer</string>
+    <string name="t_battery_low">Battery is too low (%1$d%%). Connect a charger first.</string>
+    <string name="t_reboot_scheduled">Restart scheduled for %1$s</string>
+    <string name="t_reset_done">Settings reset</string>
+    <string name="t_wiped">Update data erased</string>
+    <string name="t_starting">Starting the update…</string>
+
+    <!-- Settings -->
+    <string name="set_auto">Automatic updates</string>
+    <string name="set_auto_sum">Download and install updates automatically. Recommended.</string>
+    <string name="set_mobile">Use mobile data</string>
+    <string name="set_mobile_sum">Also download automatic updates over mobile data. When off, only on Wi‑Fi.</string>
+    <string name="dlg_auto_off_title">Turn off automatic updates?</string>
+    <string name="dlg_auto_off_msg">Security fixes won\'t be installed automatically and your device may stay vulnerable. You\'ll still be notified when updates are available.</string>
+    <string name="set_reset">Reset settings</string>
+    <string name="set_reset_sum">Turns automatic updates back on and clears postponements and stopped retries. Device ID and history are kept.</string>
+    <string name="set_wipe">Erase all update data</string>
+    <string name="set_wipe_sum">Deletes the device key, settings, history and downloaded files. The device must be approved again.</string>
+    <string name="dlg_wipe_msg">Delete the device key, settings, history and downloaded files? The device must be approved again. This can\'t be undone.</string>
+    <string name="dlg_reset_msg">Reset update settings to their defaults?</string>
+
+    <!-- History -->
+    <string name="hist_empty">No update history yet.</string>
+    <string name="hist_clear">Clear history</string>
+    <string name="dlg_hist_clear">Clear the update history?</string>
+    <string name="h_check_failed">Couldn\'t check for updates</string>
+    <string name="h_enroll_pending">Waiting for approval</string>
+    <string name="h_not_served">Server isn\'t sending updates</string>
+    <string name="h_rejected">Update blocked</string>
+    <string name="h_download_started">Download started</string>
+    <string name="h_verified">Update verified</string>
+    <string name="h_apply_started">Installation started</string>
+    <string name="h_apply_failed">Installation failed</string>
+    <string name="h_applied">Installed — restart needed</string>
+    <string name="h_updated">Update completed</string>
+    <string name="h_rolled_back">Update undone</string>
+    <string name="h_postponed">Postponed</string>
+    <string name="h_waiting">Waiting</string>
+    <string name="h_cannot_apply">Can\'t install</string>
+    <string name="h_reboot">Restarted</string>
+    <string name="h_reboot_scheduled">Restart scheduled</string>
+    <string name="h_reboot_skipped">Scheduled restart skipped</string>
+    <string name="h_reboot_later">Restart reminder postponed</string>
+    <string name="h_auto_off">Automatic updates turned off</string>
+    <string name="h_auto_on">Automatic updates turned on</string>
+    <string name="h_mobile_on">Mobile data allowed</string>
+    <string name="h_mobile_off">Mobile data not allowed</string>
+    <string name="h_settings_reset">Settings reset</string>
+    <string name="h_canceled">Installation stopped</string>
+
+    <!-- Info (Annex II) -->
+    <string name="info_product">Product</string>
+    <string name="info_manufacturer">Manufacturer</string>
+    <string name="info_contact">Contact</string>
+    <string name="info_security_contact">Report a vulnerability</string>
+    <string name="info_support_end">Security support until</string>
+    <string name="info_support_end_note">Security updates are free until this date.</string>
+    <string name="info_key">Device key protection</string>
+    <string name="info_intended_use">Intended use</string>
+    <string name="info_intended_use_text">Keeps this device\'s system (Android) up to date with updates from the manufacturer\'s server. Updates are downloaded, verified and installed automatically, and take effect after a restart.</string>
+    <string name="info_risks">Risks</string>
+    <string name="info_risks_text">• If you turn off automatic updates, security fixes won\'t reach the device and it may stay open to attacks.\n• If the device can\'t reach the server for a long time, updates may be blocked on purpose (freeze attack). You\'ll be warned after 7 days.\n• If you keep postponing the restart, an installed fix isn\'t active yet.</string>
+    <string name="info_safe_use">Using it safely</string>
+    <string name="info_safe_use_text">• Keep automatic updates on (on by default).\n• When asked to restart, restart as soon as you can.\n• Postpone only for a short time (security updates once, feature updates up to 3 times, 24 hours each).\n• Before handing the device over, use “Erase all update data”.</string>
+    <string name="info_data">Data collected</string>
+    <string name="info_data_text">Device ID (derived from a key created on the device), model, build fingerprint, update status and results, diagnostics results, and on the server the IP address. No name, phone number or location.</string>
+    <string name="info_policy">Update policy</string>
+    <string name="info_policy_text">Security updates are delivered separately from feature updates and are free until the end of support.</string>
+    <string name="info_address">Postal address</string>
+    <string name="info_website">Website</string>
+    <string name="info_doc">EU declaration of conformity</string>
+    <string name="info_model">Device model</string>
+    <string name="info_cvd">Reporting vulnerabilities</string>
+    <string name="info_cvd_text">Report suspected vulnerabilities to the contact above. Our coordinated vulnerability disclosure policy is published on the update server at /security-info#vulnerability and in /.well-known/security.txt.</string>
+    <string name="info_start">Getting started</string>
+    <string name="info_start_text">1. Open this app. The device registers with the update server.\n2. Give your administrator the device ID shown on the screen. Updates start after it\'s approved.\n3. Keep automatic updates on.</string>
+    <string name="info_install">How updates are installed</string>
+    <string name="info_install_text">Updates are checked about every 6 hours. Security updates are downloaded on Wi‑Fi (or mobile data if allowed), verified, and installed in the background. Restart when asked, or choose “Restart tonight”. You can also tap “Check for update” on the main screen.</string>
+    <string name="info_auto_off">Turning off automatic updates</string>
+    <string name="info_auto_off_text">Menu (⋮) → Update settings → Automatic updates. This is not recommended: security fixes will no longer be installed automatically.</string>
+    <string name="info_changes">Changes that affect security</string>
+    <string name="info_changes_text">Unlocking the bootloader, rooting, installing unofficial system images, or removing this app stops security updates and may expose data on the device. Doing so is at your own risk and may end security support for the device.</string>
+    <string name="info_privacy">Privacy</string>
+    <string name="info_privacy_text">The device ID and the IP address are personal data when they can be linked to a person using the device. They are processed only to deliver updates and to protect the update service. Server security logs are deleted after 90 days; device records are kept until the device is removed by your administrator. Controller, legal basis and how to exercise your rights: see the contact above and your organisation\'s privacy notice.</string>
+    <string name="info_sbom">Software bill of materials (SBOM)</string>
+    <string name="info_sbom_text">Included in this app (assets/sbom.cdx.json). The server\'s SBOM is at /sbom/server.cdx.json.</string>
+    <string name="info_server">Update server</string>
+    <string name="info_server_fixed">%1$s (built into the app)</string>
+    <string name="info_server_managed">%1$s (set by your organization)</string>
+    <string name="info_server_invalid">Not connecting because your organization\'s setting is invalid (%1$s)</string>
+    <string name="st_config">The update server setting is invalid</string>
+    <string name="st_config_sub">The server setting sent by your organization\'s device management isn\'t valid, so updates can\'t be checked. Contact your device administrator.</string>
+    <string name="h_server_changed">Update server changed</string>
+    <string name="d_config_invalid">Organization\'s server setting is valid</string>
+    <string name="d_src_managed">organization setting</string>
+    <string name="d_src_builtin">built into the app</string>
+    <string name="r_server_url">Update server URL</string>
+    <string name="r_server_url_desc">https://host-or-IP:port (no path). Always set together with the certificate authority.</string>
+    <string name="r_server_ca">Update server certificate authority (PEM)</string>
+    <string name="r_server_ca_desc">One CA certificate that issued the server certificate. The device trusts only this CA.</string>
+    <string name="info_not_created">Created on first check</string>
+
+    <!-- Diagnostics -->
+    <string name="diag_intro">Checks the security settings of this device and app. Each item shows the requirement ID. Results are saved on the device and sent to the update server.</string>
+    <string name="diag_run">Run diagnostics</string>
+    <string name="diag_running">Running…</string>
+    <string name="diag_summary">%1$d passed · %2$d failed · %3$d warnings</string>
+    <string name="diag_sent">Sent to the update server</string>
+    <string name="diag_not_sent">Couldn\'t send to the update server</string>
+    <string name="diag_pass">Pass</string>
+    <string name="diag_fail">Fail</string>
+    <string name="diag_warn">Warning</string>
+    <string name="diag_info">Info</string>
+    <string name="d_cleartext">Unencrypted traffic is blocked</string>
+    <string name="d_url">Server address is HTTPS and can\'t be changed by the user</string>
+    <string name="d_ca">Only one designated certificate authority is trusted</string>
+    <string name="d_ca_missing">Trusted certificate authority can\'t be read</string>
+    <string name="d_key">Device key is protected by hardware</string>
+    <string name="d_key_none">Device key not created yet</string>
+    <string name="d_enroll">Device approved by the server</string>
+    <string name="d_auto">Automatic updates</string>
+    <string name="d_freeze">Last successful check (within %1$d days)</string>
+    <string name="d_ab">A/B updates (can recover from a bad update)</string>
+    <string name="d_engine">Update engine is reachable</string>
+    <string name="d_domain">Runs in its own SELinux domain</string>
+    <string name="d_otapkg">Update file can be handed over via /data/ota_package</string>
+    <string name="d_debuggable">App is not debuggable</string>
+    <string name="d_backup">Excluded from backups (device key, history)</string>
+    <string name="d_keys">Build signed with the manufacturer\'s keys</string>
+    <string name="d_boot">Bootloader locked and verified boot green</string>
+    <string name="d_patch">Security patch is recent (within %1$d days)</string>
+    <string name="d_patch_unknown">Security patch date can\'t be read</string>
+    <string name="d_biz_manufacturer">Manufacturer name</string>
+    <string name="d_biz_contact">Manufacturer contact</string>
+    <string name="d_biz_security">Vulnerability contact</string>
+    <string name="d_biz_support">End of support date</string>
+
+    <!-- Notifications -->
+    <string name="ch_updates">System updates</string>
+    <string name="ch_updates_desc">Available updates, restart requests and warnings</string>
+    <string name="ch_progress">Update progress</string>
+    <string name="n_available_security">Security update available</string>
+    <string name="n_available">System update available</string>
+    <string name="n_available_text">%1$s · %2$s. Tap to see what\'s new.</string>
+    <string name="n_install">Install</string>
+    <string name="n_later">Later</string>
+    <string name="n_downloading">Downloading system update</string>
+    <string name="n_installing">Installing system update</string>
+    <string name="n_reboot_title">Restart to finish the update</string>
+    <string name="n_reboot_text">The update is installed. Restart to apply it.</string>
+    <string name="n_reboot_now">Restart now</string>
+    <string name="n_reboot_tonight">Tonight %1$s</string>
+    <string name="n_reboot_skipped_title">Scheduled restart postponed</string>
+    <string name="n_reboot_skipped_text">Your device was in use at %1$s. Restart when you\'re ready.</string>
+    <string name="n_failed_title">Update couldn\'t be installed</string>
+    <string name="n_failed_text">Your device works as before. We\'ll try again later.</string>
+    <string name="n_rejected_title">Update was blocked</string>
+    <string name="n_rejected_text">It didn\'t pass the safety checks and wasn\'t installed. Your device is safe.</string>
+    <string name="n_rolled_back_title">The update was undone</string>
+    <string name="n_rolled_back_text">The new version didn\'t start correctly, so your device went back to the previous version.</string>
+    <string name="n_freeze_title">Can\'t check for updates</string>
+    <string name="n_freeze_text">No update check for %1$d days. Connect to the network. If this continues, contact your administrator.</string>
+    <string name="n_cannot_postpone_title">Can\'t postpone again</string>
+    <string name="n_cannot_postpone_text">This update will be installed at the next check.</string>
+    <string name="n_not_writable_title">Can\'t install the update</string>
+    <string name="n_not_writable_text">A system setting from the manufacturer is missing. Contact your administrator.</string>
+
+    <!-- Time -->
+    <string name="time_just_now">just now</string>
+    <string name="time_min_ago">%1$d min ago</string>
+    <string name="time_hours_ago">%1$d h ago</string>
+</resources>
